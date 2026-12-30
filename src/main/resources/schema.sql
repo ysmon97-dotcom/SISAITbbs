@@ -1,23 +1,27 @@
-CREATE TABLE member (
+DROP TABLE IF EXISTS article;
+DROP TABLE IF EXISTS authority;
+DROP TABLE IF EXISTS member;
+
+CREATE TABLE IF NOT EXISTS member (
     id INTEGER AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(128) NOT NULL,
     email VARCHAR(256) NOT NULL UNIQUE,
     password VARCHAR(256)
 );
 
-CREATE TABLE authority (
+CREATE TABLE IF NOT EXISTS authority (
     id INTEGER AUTO_INCREMENT PRIMARY KEY,
     authority VARCHAR(256),
     member_id INTEGER,
-    FOREIGN KEY (member_id) REFERENCES member(id)
-)
+    FOREIGN KEY(member_id) REFERENCES member(id)
+);
 
-CREATE TABLE article (
+CREATE TABLE IF NOT EXISTS article (
     id INTEGER AUTO_INCREMENT PRIMARY KEY,
     title VARCHAR(256),
     description VARCHAR(4096),
-    created DATETIME,
-    updated DATETIME,
+    created TIMESTAMP,
+    updated TIMESTAMP,
     member_id INTEGER,
     FOREIGN KEY(member_id) REFERENCES member(id)
 );
