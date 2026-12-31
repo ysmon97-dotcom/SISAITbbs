@@ -1,6 +1,7 @@
 package com.example.demo.controller;
 
 import com.example.demo.dto.MemberForm;
+import com.example.demo.dto.PasswordForm;
 import com.example.demo.service.MemberService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -56,5 +57,11 @@ public class HomeController {
         }
         memberService.create(memberForm);
         return "redirect:/";
+
+        }
+        @GetMapping("/password")
+    public String getPassword(@ModelAttribute("password")PasswordForm
+                              passwordForm) {
+        return "password";
     }
 }

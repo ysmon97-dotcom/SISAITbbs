@@ -1,8 +1,8 @@
 package com.example.demo.config;
 
+import com.example.demo.model.MemberUser;
 import com.example.demo.model.Authority;
 import com.example.demo.model.Member;
-import com.example.demo.model.MemberUser;
 import com.example.demo.repository.AuthorityRepository;
 import com.example.demo.repository.MemberRepository;
 import org.springframework.context.annotation.Bean;
@@ -24,9 +24,10 @@ public class SecurityConfiguration {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http.csrf(withDefaults())
+        http
+                .csrf(withDefaults())
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/", "/article/list", "/article/content").permitAll()
+                        .requestMatchers("/", "/article/list", "/article/content", "/image/**").permitAll()
                         .requestMatchers("/member/**").hasAuthority("ROLE_ADMIN")
                         .requestMatchers("/signup").permitAll()
                         .anyRequest().authenticated())
